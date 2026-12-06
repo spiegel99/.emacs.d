@@ -269,8 +269,14 @@
 	'((sequence "TODO(t)" "HOLD(h)" "DOC(w)" "REF(r)" "PROG(p)" "|" "DONE(d)" "CANC(c)")))
   (setq org-todo-keyword-faces
         '(("PROG" . "orange") ("HOLD" . "grey") ("DOC" . "red") ("REF" . "pink")))
+
   (setq org-refile-targets
-	'(("~/backup/archive.org" :maxlevel . 1)))
+      '(("~/sync/orgfiles/todo.org" :regexp . "a\\`") ; no headings: only "todo.org/" (end of file)
+        ("~/backup/archive.org" :maxlevel . 1)        ; archive
+        (sp/org-prob-files :maxlevel . 2))            ; every .org in sp/org-prob-directory
+      org-refile-use-outline-path 'file              ; shows "todo.org/Replies"
+      org-outline-path-complete-in-steps nil         ; pick the target in one go
+      org-refile-allow-creating-parent-nodes 'confirm) ; create a new heading on the fly
  
   ;; Save Org buffers after refiling
   (advice-add 'org-refile :after 'org-save-all-org-buffers)
@@ -356,13 +362,21 @@
 %(org-read-date) * debit differe
   liabilities:CEbank:visa  %\\1 EUR
   assets:CEbank:compte")
-
-	  ("b" "book")
-	  ("bb" "add book to booklist" entry (file "~/sync/orgfiles/books.org")
-           "* TOREAD %?")
 	  
-	  ("w" "watchlist")
-	  ("ww" "add movie/show to watchlist" entry (file "~/sync/orgfiles/watchlist.org")
+	  ("e" "email" entry (file "~/sync/orgfiles/refile.org")
+	   "* REF %^{topic}  :email:
+  SCHEDULED: %^t
+  :PROPERTIES:
+  :FROM:     %^{from}
+  :SUBJECT:  %^{subject}
+  :RECEIVED: %u
+  :END:
+  %?")
+		  
+	  ("b" "add book to booklist" entry (file "~/sync/orgfiles/books.org")
+           "* TOREAD %?")
+
+	  ("w" "add movie/show to watchlist" entry (file "~/sync/orgfiles/watchlist.org")
            "* TOWATCH %?")
 	  )))
 
