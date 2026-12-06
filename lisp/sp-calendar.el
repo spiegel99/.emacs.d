@@ -72,8 +72,14 @@ Returns nil when the entry has no active timestamp."
   "Return top-level entries of FILE (default `sp/agenda-file') that are in the past.
 An entry is past when its latest active timestamp is before today; entries
 without a timestamp are ignored.  Each element is (HEADING DATE TEXT).
-With ERASE non-nil (interactively: prefix arg), also delete those entries
-from FILE and save it, after confirmation."
+
+With ERASE non-nil, also delete those entries from FILE and save it,
+after a `yes-or-no-p' confirmation.
+
+Usage:
+  M-x sp/agenda-past-entries        List past entries in *Past agenda entries*
+                                    (read-only, `q' to quit).  Nothing deleted.
+  C-u M-x sp/agenda-past-entries    Same, then offer to erase them from FILE."
   (interactive "P")
   (require 'org)
   (let* ((file (or file sp/agenda-file))

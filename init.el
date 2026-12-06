@@ -299,13 +299,18 @@
 	   ((agenda ""
                  ((org-agenda-span 'day)
                   (org-deadline-warning-days 30)))
+	    
+	     (todo "REF"
+		  ((org-agenda-overriding-header "Inbox")
+		   (org-agenda-files '("~/sync/orgfiles/refile.org"))))
+
 	     (tags-todo "email"
 		  ((org-agenda-overriding-header "Emails")
-		   (org-agenda-files org-agenda-files)))
-
-	     (tags-todo "TODO=\"REF\"-email"
-		  ((org-agenda-overriding-header "Inbox")
-		   (org-agenda-files org-agenda-files)))
+		   (org-agenda-files org-agenda-files)
+		   (org-agenda-skip-function
+		    '(when (string= (file-name-nondirectory (buffer-file-name))
+				    "refile.org")
+		       (point-max)))))
 	     
 	     (tags-todo "PRIORITY=\"A\""
              ((org-agenda-overriding-header "High priority")
