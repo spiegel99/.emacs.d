@@ -6,3 +6,5 @@
   ${email}
 * numero
   ${num}
+* code
+  ${trigramme}
