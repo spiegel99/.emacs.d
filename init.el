@@ -293,13 +293,17 @@
   (setq org-agenda-custom-commands 
 	'(("b" "Bureau" tags "@office")
 	  ("y" "Away" tags "@away")
-	  ("s" "Site" tags "@site")
+	  ("c" "Chantier" tags "@site")
 	  ("h" "Home" tags "@home")
 	  ("o" "Overview"
 	   ((agenda ""
                  ((org-agenda-span 'day)
-                  (org-deadline-warning-days 365)))
-	     (todo "REF"
+                  (org-deadline-warning-days 30)))
+	     (tags-todo "email"
+		  ((org-agenda-overriding-header "Emails")
+		   (org-agenda-files org-agenda-files)))
+
+	     (tags-todo "TODO=\"REF\"-email"
 		  ((org-agenda-overriding-header "Inbox")
 		   (org-agenda-files org-agenda-files)))
 	     
