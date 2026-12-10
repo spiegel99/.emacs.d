@@ -7,6 +7,7 @@
 	copy-from-above-command
 	counsel-M-x
 	counsel-yank-pop
+	org-ctrl-c-ctrl-c
 	org-cycle
 	org-kill-line
 	org-self-insert-command

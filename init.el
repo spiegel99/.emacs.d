@@ -314,11 +314,7 @@
 	     
 	     (tags-todo "PRIORITY=\"A\""
              ((org-agenda-overriding-header "High priority")
-              (org-agenda-files org-agenda-files)))
-	     
-	     (todo "PROG"
-		  ((org-agenda-overriding-header "Current projects")
-		   (org-agenda-files org-agenda-files)))))
+              (org-agenda-files org-agenda-files)))))
 	  
 	 ("w" "Workflow Status"
 	  ((tags "TODO=\"TODO\"+LEVEL=3"
